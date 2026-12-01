@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>BackEyes</AssemblyName>
+    <RootNamespace>BackEyes</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>BackEyes</Authors>
+    <Description>离线防偷窥：背后多出一张脸时，自动隐藏你指定的 App。Windows 版，C# / WPF。</Description>
+    <!-- 只生成 x64，避免 OpenCvSharp 的 x86/x64 混用问题 -->
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 离线人脸检测：OpenCvSharp + Haar 级联分类器，不联网、不上传、不存脸 -->
+    <PackageReference Include="OpenCvSharp4" Version="4.10.0.20241108" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.10.0.20241108" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Resources\haarcascade_frontalface_default.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
