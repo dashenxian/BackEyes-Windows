@@ -1,3 +1,4 @@
+using System.IO;
 using BackEyes.Models;
 using OpenCvSharp;
 
@@ -39,7 +40,8 @@ public sealed class FaceDetector : IDisposable
         // 缩到 320 宽再检测：速度快 5~10 倍，精度对“数人头”完全够用。
         using var small = new Mat();
         var scale = 320.0 / Math.Max(1, frame.Width);
-        Cv2.Resize(frame, small, new Size(320, (int)(frame.Height * scale)));
+        // 全限定：Size 在 OpenCvSharp / System.Drawing / System.Windows 间不明确
+        Cv2.Resize(frame, small, new OpenCvSharp.Size(320, (int)(frame.Height * scale)));
 
         using var gray = new Mat();
         Cv2.CvtColor(small, gray, ColorConversionCodes.BGR2GRAY);
@@ -50,7 +52,7 @@ public sealed class FaceDetector : IDisposable
             scaleFactor: 1.1,
             minNeighbors: 5,
             flags: HaarDetectionTypes.ScaleImage,
-            minSize: new Size(30, 30));
+            minSize: new OpenCvSharp.Size(30, 30));
 
         if (faces.Length == 0)
             return new DetectionResult(0, 0, sw.Elapsed.TotalMilliseconds);
