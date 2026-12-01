@@ -16,7 +16,7 @@ public partial class FloatingIndicator : Window
 
     public event Action? OnOpenSettings;
 
-    private Point _downPos;
+    private System.Windows.Point _downPos;  // 全限定：Point 在 System.Drawing / System.Windows 间不明确
 
     public FloatingIndicator(ProtectionEngine engine)
     {
@@ -43,10 +43,10 @@ public partial class FloatingIndicator : Window
     {
         Light.Fill = level switch
         {
-            AlertLevel.Green => new SolidColorBrush(Color.FromRgb(0x22, 0xC5, 0x5E)),
-            AlertLevel.Yellow => new SolidColorBrush(Color.FromRgb(0xF5, 0x9E, 0x0B)),
-            AlertLevel.Red => new SolidColorBrush(Color.FromRgb(0xEF, 0x44, 0x44)),
-            _ => new SolidColorBrush(Color.FromRgb(0x22, 0xC5, 0x5E))
+            AlertLevel.Green => new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x22, 0xC5, 0x5E)),
+            AlertLevel.Yellow => new SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF5, 0x9E, 0x0B)),
+            AlertLevel.Red => new SolidColorBrush(System.Windows.Media.Color.FromRgb(0xEF, 0x44, 0x44)),
+            _ => new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x22, 0xC5, 0x5E))
         };
 
         // 黄 / 红时在灯里显示人脸数，绿灯不显示数字，保持干净。

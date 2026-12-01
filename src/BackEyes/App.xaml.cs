@@ -1,4 +1,3 @@
-using System.Drawing;
 using System.Windows;
 using BackEyes.Models;
 using BackEyes.Services;
@@ -10,7 +9,7 @@ namespace BackEyes;
 /// 启动流程：读设置 → 启动保护引擎 → 显示悬浮小圆灯 → 常驻托盘。
 /// 设置窗默认不弹，点小圆灯或托盘菜单才打开。
 /// </summary>
-public partial class App : Application
+public partial class App : System.Windows.Application  // 全限定：UseWPF + UseWindowsForms 时 Application 在 System.Windows / System.Windows.Forms 间不明确
 {
     private AppSettings _settings = new();
     private ProtectionEngine? _engine;
@@ -18,7 +17,7 @@ public partial class App : Application
     private MainWindow? _settingsWindow;
     private WinForms.NotifyIcon? _trayIcon;
 
-    protected override void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(System.Windows.StartupEventArgs e)
     {
         base.OnStartup(e);
 
@@ -49,7 +48,7 @@ public partial class App : Application
         _trayIcon = new WinForms.NotifyIcon
         {
             Text = "BackEyes - 离线防偷窥",
-            Icon = SystemIcons.Shield,
+            Icon = System.Drawing.SystemIcons.Shield,
             Visible = true
         };
 
@@ -80,8 +79,8 @@ public partial class App : Application
         if (_settingsWindow == null) return;
         _settingsWindow.Show();
         _settingsWindow.Activate();
-        if (_settingsWindow.WindowState == WindowState.Minimized)
-            _settingsWindow.WindowState = WindowState.Normal;
+        if (_settingsWindow.WindowState == System.Windows.WindowState.Minimized)
+            _settingsWindow.WindowState = System.Windows.WindowState.Normal;
     }
 
     private void ShutdownApp()
@@ -91,7 +90,7 @@ public partial class App : Application
         Shutdown();
     }
 
-    protected override void OnExit(ExitEventArgs e)
+    protected override void OnExit(System.Windows.ExitEventArgs e)
     {
         _trayIcon?.Dispose();
         _engine?.Dispose();
